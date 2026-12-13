@@ -5,6 +5,14 @@ import SectionHeading from './components/SectionHeading'
 import { profile, services, skillGroups, processSteps, experience, education, certifications, projects, blogTopics, testimonials } from './data/portfolio'
 
 const fade = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: .55 } } }
+const faqItems = [
+  { question: 'What digital marketing services do you focus on?', answer: 'My primary focus is SEO, keyword research, social media marketing, content planning and writing, Meta Ads and Google Ads campaign planning, and marketing analytics. The right mix depends on the business goal, audience and budget.' },
+  { question: 'Do you work with businesses in Hyderabad?', answer: 'I am based in Hyderabad, Telangana, India. I welcome enquiries from businesses looking for digital marketing support and can discuss the project scope, audience and working requirements before suggesting an approach.' },
+  { question: 'How can SEO help a small business?', answer: 'SEO can help potential customers discover relevant business pages when they search online. A practical starting point is understanding search intent, researching keywords, improving useful page content, strengthening local business information and monitoring results over time.' },
+  { question: 'What is the difference between SEO, AEO and GEO?', answer: 'SEO helps useful pages become discoverable in search engines. AEO (Answer Engine Optimization) structures clear, direct answers to real user questions. GEO (Generative Engine Optimization) focuses on making trustworthy, well-organised information easier for generative AI systems to understand and reference. None guarantees a particular ranking or citation.' },
+  { question: 'Can you help plan Meta Ads or Google Ads?', answer: 'I can discuss campaign objectives, audience and keyword research, ad messaging, creative direction, landing-page considerations and measurement plans. Campaign scope, platform access and hands-on execution should be agreed before work begins.' },
+  { question: 'How do I request a digital marketing consultation?', answer: 'Use the enquiry form on this page and share your name, phone number and requirement. Include your business type, target audience and main goal if possible, so the initial discussion can be more useful.' }
+]
 
 function CaseStudyPage({ project, onBack }) {
   useEffect(() => { document.title = project.name + ' | Sharmila Kethavath'; return () => { document.title = 'Sharmila Kethavath | Digital Marketing Strategist' } }, [project])
@@ -74,7 +82,7 @@ function App() {
   const selectedCase = projects.find(p => p.slug === activeCase)
   const filters = ['All', 'Digital Experience', 'Social Media & Content', 'Creative Content']
   const visibleProjects = projectFilter === 'All' ? projects : projects.filter(project => project.category === projectFilter)
-  const nav = [['About', '#about'], ['Services', '#services'], ['Process', '#process'], ['Work', '#work'], ['Experience', '#experience'], ['Insights', '#insights'], ['Contact', '#contact']]
+  const nav = [['About', '#about'], ['Services', '#services'], ['Process', '#process'], ['Work', '#work'], ['Experience', '#experience'], ['Insights', '#insights'], ['FAQ', '#faq'], ['Contact', '#contact']]
   const closeMenu = () => setMenuOpen(false)
 
   if (selectedCase) return <div className="site-shell detail-shell"><header className="site-header"><a className="brand" href="/#home"><span className="brand-mark">S</span><span>SHARMILA<span className="brand-dot">.</span></span></a><a className="header-cta" href="/#contact">Let's talk <ArrowUpRight size={16} /></a></header><CaseStudyPage project={selectedCase} onBack={backToPortfolio} /><footer className="footer"><a className="brand" href="/#home"><span className="brand-mark">S</span><span>SHARMILA<span className="brand-dot">.</span></span></a><span>© {new Date().getFullYear()} Sharmila Kethavath</span><a href="/#home">Back to top ↑</a></footer></div>
@@ -95,7 +103,7 @@ function App() {
           <div className="hero-actions"><a className="btn btn-primary" href="#work">Explore my work <ArrowUpRight size={17} /></a><a className="text-link" href="#about">More about me <ArrowRight size={16} /></a><a className="hero-social" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a></div>
           <div className="hero-footnote"><span>01 / STRATEGY</span><span>02 / EXECUTION</span><span>03 / OPTIMISATION</span></div>
         </div>
-        <div className="hero-art"><img className="hero-photo" src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85" alt="Colourful creative marketing workspace" />
+        <div className="hero-art"><img className="hero-photo" src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85" alt="Colourful creative marketing workspace" fetchPriority="high" />
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
           <div className="art-card art-main"><div className="art-top"><span>MARKETING<br />MINDSET</span><span className="art-index">01—06</span></div><div className="art-shape"><div className="shape-ring ring-a" /><div className="shape-ring ring-b" /><div className="shape-core"><Sparkles size={31} /></div></div><div className="art-bottom"><span>INSIGHT → ACTION</span><span>GROW WITH INTENT</span></div></div>
           <div className="float-card float-top"><Search size={17} /><span>Search visibility</span><b>SEO</b></div>
@@ -111,7 +119,7 @@ function App() {
         <div className="about-grid"><SectionHeading eyebrow="A LITTLE ABOUT ME" title="Digital marketing first. Technical knowledge as an advantage." description={profile.about} /><div className="about-note"><div className="note-icon"><Sparkles /></div><h3>Marketing is the focus. Technology is my added advantage.</h3><p>My core interest is understanding audiences, creating relevant content, improving visibility and measuring marketing activity. My website development and UI/UX knowledge helps me collaborate across digital touchpoints.</p><a href="#contact" className="inline-link">Let's connect <ArrowUpRight size={16} /></a></div></div>
       </section>
 
-      <section className="services-section" id="services"><div className="section-wrap"><div className="section-kicker">02 — WHAT I DO</div><SectionHeading eyebrow="AREAS OF FOCUS" title="Strategy that connects every touchpoint." description="A practical mix of creative thinking, audience understanding and performance measurement." /><div className="service-grid">{services.map((s, i) => { const icons = [Search, Share2, Megaphone, BarChart3, PenTool, CheckCircle2]; const Icon = icons[i]; return <motion.article className="service-card" key={s.title} whileHover={{ y: -5 }}><div className="service-top"><span>0{i + 1}</span><Icon size={22} /></div><h3>{s.title}</h3><p>{s.description}</p><span className="service-arrow"><ArrowUpRight size={18} /></span></motion.article> })}</div></div></section>
+      <section className="services-section" id="services" aria-labelledby="services-heading"><div className="section-wrap"><div className="section-kicker">02 — WHAT I DO</div><SectionHeading eyebrow="AREAS OF FOCUS" title="Strategy that connects every touchpoint." description="A practical mix of creative thinking, audience understanding and performance measurement." /><div className="service-grid">{services.map((s, i) => { const icons = [Search, Share2, Megaphone, BarChart3, PenTool, CheckCircle2]; const Icon = icons[i]; return <motion.article className="service-card" key={s.title} whileHover={{ y: -5 }}><div className="service-top"><span>0{i + 1}</span><Icon size={22} /></div><h3>{s.title}</h3><p>{s.description}</p><span className="service-arrow"><ArrowUpRight size={18} /></span></motion.article> })}</div></div></section>
 
       <section className="process-section" id="process"><div className="section-wrap"><div className="section-kicker">03 — MY APPROACH</div><SectionHeading eyebrow="FROM INSIGHT TO IMPACT" title="A clear process. Thoughtful execution." description="A practical workflow that keeps marketing connected to the audience, the business objective and the evidence." /><div className="process-grid">{processSteps.map((step, i) => <motion.article className="process-card" key={step.number} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ delay: i * .08 }}><span>{step.number}</span><div className="process-icon">{[<Search />, <PenTool />, <Megaphone />, <BarChart3 />][i]}</div><h3>{step.title}</h3><p>{step.description}</p></motion.article>)}</div></div></section>
 
@@ -144,7 +152,22 @@ function App() {
 
       {testimonials.length > 0 && <section className="section-wrap testimonial-section"><SectionHeading eyebrow="KIND WORDS" title="What collaborators say." /><div className="testimonial-grid">{testimonials.map(t => <blockquote key={t.name}><p>“{t.quote}”</p><cite>{t.name} · {t.role}</cite></blockquote>)}</div></section>}
 
-      <section className="contact-section" id="contact"><div className="section-wrap contact-grid"><div><div className="section-kicker light-kicker">08 — GET IN TOUCH</div><span className="eyebrow">HAVE A PROJECT OR AN OPPORTUNITY?</span><h2>Let's make<br /><em>something meaningful.</em></h2><p>Open to digital marketing roles, collaborations and freelance projects.</p></div><div className="contact-card"><div className="contact-card-label">SEND AN ENQUIRY</div>
+
+      <section className="faq-section" id="faq" aria-labelledby="faq-title">
+        <div className="section-wrap">
+          <div className="section-kicker">08 — QUICK ANSWERS</div>
+          <SectionHeading eyebrow="DIGITAL MARKETING FAQ" title="Clear answers before we connect." description="Helpful information about digital marketing services, local search visibility and how to start a conversation." />
+          <div className="faq-grid">
+            {faqItems.map((item, i) => <motion.article className="faq-item" key={item.question} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: i * .06 }}>
+              <span className="faq-number">0{i + 1}</span><h3>{item.question}</h3><p>{item.answer}</p>
+            </motion.article>)}
+          </div>
+          <p className="faq-note">Have a question that is not covered here? <a href="#contact">Send me your requirement <ArrowUpRight size={14} /></a></p>
+        </div>
+        <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqItems.map(item => ({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } })) })}</script>
+      </section>
+
+      <section className="contact-section" id="contact"><div className="section-wrap contact-grid"><div><div className="section-kicker light-kicker">09 — GET IN TOUCH</div><span className="eyebrow">HAVE A PROJECT OR AN OPPORTUNITY?</span><h2>Let's make<br /><em>something meaningful.</em></h2><p>Open to digital marketing roles, collaborations and freelance projects.</p></div><div className="contact-card"><div className="contact-card-label">SEND AN ENQUIRY</div>
           <form className="contact-form" onSubmit={handleContactSubmit}>
             <input type="hidden" name="_subject" value="New portfolio enquiry — Sharmila Kethavath" />
             <input type="hidden" name="_template" value="table" />
