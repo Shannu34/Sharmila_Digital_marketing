@@ -37,7 +37,7 @@ export const processSteps = [
 export const experience = [
   {
     company: 'Vedhas Technology Solutions',
-    role: 'Digital Marketing',
+    role: 'Digital Marketing Executive',
     period: 'September 2026 – Present',
     description: 'Currently working in digital marketing. This portfolio lists the confirmed role and dates; specific responsibilities, platforms and campaign outcomes can be added as they are documented.'
   },
