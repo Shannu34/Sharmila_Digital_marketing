@@ -191,3 +191,35 @@ a.contact-row:hover{color:#a9caff}
 .contact-direct svg{color:#8cb7ff;flex-shrink:0}
 .contact-direct a:hover{color:#fff}
 @media(max-width:680px){.contact-card{padding:22px 18px}.form-field input,.form-field textarea{font-size:16px}}
+
+
+/* Motion-led polish and accessible reveal states */
+.hero-art{isolation:isolate;animation:heroFloat 7s ease-in-out infinite}
+.hero-photo{animation:photoDrift 16s ease-in-out infinite alternate}
+.art-main{animation:cardFloat 6s ease-in-out infinite}
+.float-top{animation:floatBadge 5s ease-in-out infinite}
+.float-bottom{animation:floatBadge 6s ease-in-out infinite reverse}
+.hero-stamp{animation:stampPulse 5s ease-in-out infinite}
+.art-orbit{animation:orbitSpin 28s linear infinite}
+.orbit-two{animation-direction:reverse;animation-duration:36s}
+.availability-dot{animation:statusPulse 2.2s ease-out infinite}
+.service-card,.case-study-card,.blog-card,.skill-group,.process-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.service-card:hover,.case-study-card:hover,.blog-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px #17335c18}
+.service-card:focus-within,.case-study-card:focus-within{outline:2px solid #6b9df4;outline-offset:4px}
+.faq-section{padding:105px 0;background:linear-gradient(180deg,#f7f9fe 0%,#fff 100%)}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:42px}
+.faq-item{position:relative;padding:25px 25px 24px 62px;border:1px solid #e6ecf5;border-radius:12px;background:#fff;box-shadow:0 12px 32px #17335c08}
+.faq-number{position:absolute;left:23px;top:27px;font:800 10px 'Plus Jakarta Sans',sans-serif;color:#6389ca;letter-spacing:1px}
+.faq-item h3{font:700 16px/1.45 'Plus Jakarta Sans',sans-serif;color:#1a3151;margin:0 0 10px}
+.faq-item p{font-size:12px;line-height:1.85;color:#6c7b91;margin:0}
+.faq-note{margin:26px 0 0;color:#718198;font-size:12px}
+.faq-note a{display:inline-flex;align-items:center;gap:5px;color:#285caa;font-weight:700}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes photoDrift{0%{transform:scale(1)}100%{transform:scale(1.055)}}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes stampPulse{0%,100%{opacity:.82;transform:rotate(8deg) scale(1)}50%{opacity:1;transform:rotate(5deg) scale(1.04)}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes statusPulse{0%{box-shadow:0 0 0 0 #18b67b44}70%{box-shadow:0 0 0 8px #18b67b00}100%{box-shadow:0 0 0 0 #18b67b00}}
+@media(max-width:680px){.faq-section{padding:76px 0}.faq-grid{grid-template-columns:1fr;gap:11px}.faq-item{padding:21px 18px 20px 52px}.faq-number{left:18px;top:23px}}
+@media(prefers-reduced-motion:reduce){.hero-art,.hero-photo,.art-main,.float-top,.float-bottom,.hero-stamp,.art-orbit,.availability-dot{animation:none!important}.service-card,.case-study-card,.blog-card,.skill-group,.process-card{transition:none!important}}
