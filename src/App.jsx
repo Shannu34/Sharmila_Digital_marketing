@@ -153,7 +153,7 @@ function App() {
       {testimonials.length > 0 && <section className="section-wrap testimonial-section"><SectionHeading eyebrow="KIND WORDS" title="What collaborators say." /><div className="testimonial-grid">{testimonials.map(t => <blockquote key={t.name}><p>“{t.quote}”</p><cite>{t.name} · {t.role}</cite></blockquote>)}</div></section>}
 
 
-      <section className="faq-section" id="faq" aria-labelledby="faq-title">
+      <section className="faq-section" id="faq" aria-label="Frequently asked questions about digital marketing">
         <div className="section-wrap">
           <div className="section-kicker">08 — QUICK ANSWERS</div>
           <SectionHeading eyebrow="DIGITAL MARKETING FAQ" title="Clear answers before we connect." description="Helpful information about digital marketing services, local search visibility and how to start a conversation." />
